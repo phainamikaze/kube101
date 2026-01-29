@@ -1,0 +1,4 @@
+resources:
+- poll-api.yaml
+- redis.yaml
+# - ingress.yaml
