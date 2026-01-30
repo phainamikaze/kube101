@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: poll-ui
+data:
+  app.yaml: |
+    API_URL: http://172.21.2.1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: poll-ui-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: poll-ui
+  ports:
+    - protocol: TCP
+      port: 80  
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poll-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poll-ui
+  template:
+    metadata:
+      labels:
+        app: poll-ui
+    spec:
+      containers:
+        - name: ui
+          image: poll-ui
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+          - name: config
+            mountPath: /usr/share/nginx/html/public/app.yaml
+            subPath: app.yaml
+          ports:
+          - containerPort: 80
+      volumes:
+        - name: config
+          configMap:
+            name: poll-ui
