@@ -3,7 +3,6 @@ kind: Ingress
 metadata:
   name: shared-ingress
 spec:
-  ingressClassName: cloud-provider-kind
   rules:
   - http:
       paths:
@@ -11,6 +10,6 @@ spec:
         path: /api
         backend:
           service:
-            name: poll-svc
+            name: poll-api-svc
             port:
               number: 8080
