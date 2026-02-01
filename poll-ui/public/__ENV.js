@@ -1,3 +1,3 @@
 window.env = {
-  APU_URL: "__KIBANA_URL__",
+  VITE_API_URL: "http://replace_me",
 };
