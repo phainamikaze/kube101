@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import './App.css'
 import { useEffect } from 'react';
+import { API_URL } from './config';
 
 function App() {
 
   const [question, setQuestion] = useState("default question?");
   const [option,setOption] = useState({"a":"yes","b":"no"})
   const [voted,setVoted] = useState(false)
-  const [apiUrl,setApiUrl] = useState("")
   const [results,setResults] = useState([])
 
   async function vote(params) {
     try {
-      await fetch(`${apiUrl}/api/vote/${params}`, {
+      await fetch(`${API_URL}/api/vote/${params}`, {
         method: "POST",
       });
       setVoted(true);
@@ -32,7 +32,7 @@ function App() {
 
   const getResult = async () => {
     try {
-      const res = await fetch(`${apiUrl}/api/results`);
+      const res = await fetch(`${API_URL}/api/results`);
       const data = await res.json();
       const sum = Object.keys(data).reduce((p,c)=>data[c]+p,1);
       const tdata = Object.keys(data).map(k=>{
@@ -50,7 +50,7 @@ function App() {
   };
   const getConfig = async ()=> {
     try{
-      const res = await fetch(`${apiUrl}/api/config`)
+      const res = await fetch(`${API_URL}/api/config`)
       const data = await res.json()
       setQuestion(data.question);
       setOption(data.option);
