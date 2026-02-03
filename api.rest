@@ -1,0 +1,15 @@
+@apiurl =  http://172.18.0.8
+
+### get info
+GET {{apiurl}}/api/info
+
+### get poll config
+GET {{apiurl}}/api/config
+
+### vote option a
+POST {{apiurl}}/api/vote/a
+### vote option b
+POST {{apiurl}}/api/vote/b
+
+### get results
+GET {{apiurl}}/api/results

@@ -3,8 +3,11 @@ kind: ConfigMap
 metadata:
   name: poll-ui
 data:
-  app.yaml: |
-    API_URL: http://172.21.2.1
+  __ENV.js: |
+    window.env = {
+      VITE_API_URL: "http://172.18.0.8",
+    };
+
 ---
 apiVersion: v1
 kind: Service
@@ -39,8 +42,8 @@ spec:
           imagePullPolicy: IfNotPresent
           volumeMounts:
           - name: config
-            mountPath: /usr/share/nginx/html/public/app.yaml
-            subPath: app.yaml
+            mountPath: /usr/share/nginx/html/__ENV.js
+            subPath: __ENV.js
           ports:
           - containerPort: 80
       volumes:
