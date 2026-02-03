@@ -1,5 +1,6 @@
 load('ext://namespace', 'namespace_create', 'namespace_inject')
 docker_build("poll-ui","./poll-ui/")
+docker_build("poll-snapshot","./poll-snapshot/")
 docker_build("poll-api","./poll-api/")
 
 
