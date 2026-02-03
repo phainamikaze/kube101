@@ -1,0 +1,3 @@
+load('ext://namespace', 'namespace_create', 'namespace_inject')
+k8s_context('kind-lab')
+k8s_yaml(namespace_inject(kustomize('./k8s'),'default'))
